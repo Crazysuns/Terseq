@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: data: https: http:; font-src 'self' file: data:; worker-src 'self' blob:; connect-src 'self' file: data:;"
+  />
+  <title>Terseq</title>
+  <link rel="stylesheet" href="../node_modules/katex/dist/katex.min.css" />
+  <link rel="stylesheet" href="../node_modules/highlight.js/styles/github.css" id="hljs-light" />
+  <link rel="stylesheet" href="../node_modules/highlight.js/styles/github-dark.css" id="hljs-dark" disabled />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <style id="theme-css"></style>
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
+        <input
+          id="sidebar-search"
+          class="sidebar-search-input"
+          type="text"
+          placeholder="搜索文件或大纲"
+          spellcheck="false"
+        />
+      </div>
+      <div class="sidebar-tabs">
+        <button class="tab-btn is-active" data-panel="files">文件</button>
+        <button class="tab-btn" data-panel="outline">大纲</button>
+      </div>
+      <div class="sidebar-body">
+        <div id="panel-files" class="panel">
+          <div id="file-tree" class="tree"></div>
+          <div id="tree-empty" class="tree-empty">打开一个文件夹开始整理笔记</div>
+        </div>
+        <div id="panel-outline" class="panel is-hidden">
+          <div id="outline" class="outline"></div>
+          <div id="outline-empty" class="tree-empty">当前文档没有标题</div>
+        </div>
+      </div>
+      <div class="sidebar-foot">
+        <span id="workspace-name" class="workspace-name"></span>
+        <button id="btn-theme" class="icon-btn theme-btn" title="切换主题" aria-label="切换主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div id="resizer" title="拖动调整侧边栏宽度"></div>
+
+    <main id="workspace">
+      <button id="btn-sidebar-toggle" class="icon-btn tablet-toggle" aria-label="显示侧栏" title="显示侧栏">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <div id="editor-scroll">
+        <div id="editor" spellcheck="false"></div>
+      </div>
+
+      <textarea id="source-editor" class="source-editor is-hidden" spellcheck="false"></textarea>
+
+      <div id="findbar" class="findbar is-hidden">
+        <div class="find-row">
+          <input id="find-input" class="find-input" placeholder="查找…" />
+          <span id="find-count" class="find-count">0 / 0</span>
+          <button id="find-prev" class="icon-btn" title="上一个 (Shift+Enter)" aria-label="上一个">↑</button>
+          <button id="find-next" class="icon-btn" title="下一个 (Enter)" aria-label="下一个">↓</button>
+          <button id="find-close" class="icon-btn" title="关闭 (Esc)" aria-label="关闭">×</button>
+        </div>
+        <div id="replace-row" class="find-row replace-row is-hidden">
+          <input id="replace-input" class="find-input" placeholder="替换为…" />
+          <button id="replace-one" class="find-btn">替换</button>
+          <button id="replace-all" class="find-btn">全部替换</button>
+        </div>
+      </div>
+
+      <div id="quickopen" class="quickopen is-hidden">
+        <input id="quickopen-input" class="quickopen-input" placeholder="快速打开 Markdown 文件…" />
+        <div id="quickopen-list" class="quickopen-list"></div>
+      </div>
+    </main>
+
+    <footer id="statusbar">
+      <span id="status-file" class="status-file">未命名</span>
+      <span id="status-dirty" class="status-dirty"></span>
+      <span id="status-mode" class="status-mode"></span>
+      <span class="status-spacer"></span>
+      <span id="status-stats" class="status-stats"></span>
+    </footer>
+  </div>
+
+  <div id="prefs-modal" class="modal-backdrop is-hidden">
+    <div class="prefs">
+      <div class="prefs-nav">
+        <button class="is-active" data-section="appearance">外观</button>
+        <button data-section="editor">编辑器</button>
+        <button data-section="about">关于</button>
+      </div>
+      <div class="prefs-body">
+        <section data-section="appearance">
+          <h3>外观</h3>
+          <div class="prefs-row">
+            <div>
+              <div class="label">主题</div>
+              <div class="desc">themes/ 文件夹中的 CSS 会自动出现在这里</div>
+            </div>
+            <select id="prefs-theme"></select>
+          </div>
+          <div class="prefs-row">
+            <div><div class="label">字体大小</div></div>
+            <select id="prefs-font-size"></select>
+          </div>
+          <div class="prefs-row">
+            <div><div class="label">正文字体</div></div>
+            <select id="prefs-font-family">
+              <option value="system">系统默认</option>
+              <option value="serif">衬线（宋体）</option>
+              <option value="kai">楷体</option>
+              <option value="mono">等宽</option>
+            </select>
+          </div>
+        </section>
+        <section data-section="editor" class="is-hidden">
+          <h3>编辑器</h3>
+          <div class="prefs-row">
+            <div>
+              <div class="label">自动保存</div>
+              <div class="desc">停止输入约 1 秒后写入文件</div>
+            </div>
+            <input id="prefs-autosave" type="checkbox" />
+          </div>
+          <div class="prefs-row">
+            <div>
+              <div class="label">自动配对括号</div>
+              <div class="desc">输入 ( 或 [ 时自动补全另一半</div>
+            </div>
+            <input id="prefs-autopair" type="checkbox" />
+          </div>
+          <div class="prefs-row">
+            <div>
+              <div class="label">拼写检查</div>
+              <div class="desc">使用系统拼写检查</div>
+            </div>
+            <input id="prefs-spellcheck" type="checkbox" />
+          </div>
+        </section>
+        <section data-section="about" class="is-hidden">
+          <h3>关于 Terseq</h3>
+          <div class="prefs-row"><div class="label">版本</div><div>0.0.5</div></div>
+          <div class="prefs-row"><div class="label">运行环境</div><div>Electron + 原生渲染层</div></div>
+          <div class="prefs-row"><div class="label">Pandoc</div><div id="prefs-pandoc">检测中…</div></div>
+          <p class="desc" style="margin-top: 18px">
+            本软件用于个人学习，界面与交互参考 Typora。图片会保存在文档同目录的 assets/ 文件夹。
+          </p>
+        </section>
+        <div class="prefs-actions">
+          <button id="prefs-close" class="btn-primary">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="context-menu" class="context-menu is-hidden"></div>
+
+  <div id="prompt-modal" class="prompt-modal is-hidden">
+    <div class="prompt-box">
+      <h3 id="prompt-title">输入</h3>
+      <input id="prompt-input" type="text" />
+      <div class="prompt-actions">
+        <button id="prompt-cancel" class="btn-plain">取消</button>
+        <button id="prompt-ok" class="btn-primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="about-modal" class="prompt-modal is-hidden">
+    <div class="about-box">
+      <div id="about-main" class="about-main">
+        <img class="about-logo" src="icon.svg" alt="Terseq" />
+        <div class="about-name">Terseq</div>
+        <div class="about-platform">for Windows（x64）</div>
+        <div class="about-version">version 0.0.5</div>
+        <button id="about-license" class="about-link" type="button">许可证信息…</button>
+      </div>
+      <div id="about-license-view" class="about-license is-hidden">
+        <p class="about-license-title">许可证信息</p>
+        <p>Terseq 基于 Electron 构建，界面与交互参考 Typora。</p>
+        <p>作者：月夜独步的凡星　·　公司：凡星</p>
+        <p>Copyright © 2026 月夜独步的凡星</p>
+        <p>第三方组件：Electron、Marked、KaTeX、Mermaid、highlight.js，遵循各自开源许可证。</p>
+      </div>
+      <div class="about-foot">
+        <button id="about-close" class="btn-primary" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../node_modules/marked/lib/marked.umd.js"></script>
+  <script src="../node_modules/katex/dist/katex.min.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script src="../node_modules/mermaid/dist/mermaid.min.js"></script>
+  <script src="extensions.js"></script>
+  <script src="markdown.js"></script>
+  <script src="editor.js"></script>
+  <script src="web-fallback.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

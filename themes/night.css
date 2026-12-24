@@ -1,0 +1,46 @@
+/* Typora Night 风格（个人学习用主题） */
+html[data-theme="custom"] {
+  color-scheme: dark;
+  --bg: #363b40;
+  --text: #c9d1d9;
+  --text-muted: #99a3ad;
+  --text-faint: #6a737d;
+  --sidebar-bg: #2f3439;
+  --border: #464d54;
+  --hover: #3e444b;
+  --active: #484f57;
+  --accent: #44abf7;
+  --code-bg: #2c3136;
+  --quote-border: #566069;
+  --table-border: #4a525a;
+  --table-head: #3b4148;
+  --selection: rgba(68, 171, 247, 0.22);
+  --scrollbar: #4d555d;
+  --flash: rgba(68, 171, 247, 0.12);
+}
+
+html[data-theme="custom"] #editor h1,
+html[data-theme="custom"] #editor h2,
+html[data-theme="custom"] #editor h3,
+html[data-theme="custom"] #editor h4,
+html[data-theme="custom"] #editor h5,
+html[data-theme="custom"] #editor h6 {
+  color: #e6edf3;
+}
+
+html[data-theme="custom"] #editor blockquote {
+  border-left-color: #566069;
+  color: #a9b3bd;
+}
+
+html[data-theme="custom"] #editor hr {
+  border-top-color: #4a525a;
+}
+
+html[data-theme="custom"] #editor pre {
+  background: #2c3136;
+}
+
+html[data-theme="custom"] #editor code {
+  background: #2c3136;
+}

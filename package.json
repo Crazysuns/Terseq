@@ -1,0 +1,95 @@
+{
+  "name": "terseq",
+  "version": "0.0.5",
+  "description": "简序 Terseq — 极简 Markdown 编辑器",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke",
+    "parity": "node scripts/parity-check.js",
+    "serve:web": "node scripts/serve-web.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "keywords": [
+    "markdown",
+    "editor",
+    "electron"
+  ],
+  "author": {
+    "name": "凡星"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "highlight.js": "^11.12.0",
+    "katex": "^0.19.1",
+    "marked": "^18.4.1",
+    "mermaid": "^11.17.2"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.terseq.app",
+    "productName": "Terseq",
+    "copyright": "Copyright © 2026 月夜独步的凡星",
+    "icon": "logo/app.png",
+    "asar": true,
+    "fileAssociations": [
+      {
+        "ext": ["md", "markdown"],
+        "name": "Terseq",
+        "description": "Markdown 文档",
+        "icon": "logo/app.ico",
+        "role": "Editor"
+      }
+    ],
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "themes/**/*",
+      "logo/**/*"
+    ],
+    "win": {
+      "icon": "logo/app.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Terseq-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "build/installer.nsh",
+      "shortcutName": "Terseq",
+      "artifactName": "Terseq-${version}-${arch}-setup.${ext}"
+    },
+    "mac": {
+      "icon": "logo/app.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "artifactName": "Terseq-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": ["AppImage"]
+    }
+  }
+}

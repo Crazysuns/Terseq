@@ -1,0 +1,35 @@
+/* Typora Whitey 风格（个人学习用主题） */
+html[data-theme="custom"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #333333;
+  --text-muted: #7a7a7a;
+  --text-faint: #bbbbbb;
+  --sidebar-bg: #fafafa;
+  --border: #e6e6e6;
+  --hover: #f0f0f0;
+  --active: #e6e6e6;
+  --accent: #444444;
+  --code-bg: #f8f8f8;
+  --quote-border: #dddddd;
+  --table-border: #e2e2e2;
+  --table-head: #f8f8f8;
+  --selection: rgba(0, 0, 0, 0.1);
+  --scrollbar: #d2d2d2;
+  --flash: rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="custom"] #editor h1,
+html[data-theme="custom"] #editor h2,
+html[data-theme="custom"] #editor h3,
+html[data-theme="custom"] #editor h4,
+html[data-theme="custom"] #editor h5,
+html[data-theme="custom"] #editor h6 {
+  color: #4a4a4a;
+  font-weight: 700;
+}
+
+html[data-theme="custom"] #editor blockquote {
+  border-left-color: #dddddd;
+  color: #7a7a7a;
+}

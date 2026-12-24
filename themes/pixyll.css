@@ -1,0 +1,41 @@
+/* Typora Pixyll 风格（个人学习用主题） */
+html[data-theme="custom"] {
+  color-scheme: light;
+  --font-text: "Georgia", "Songti SC", serif;
+  --bg: #ffffff;
+  --text: #1f1f1f;
+  --text-muted: #777777;
+  --text-faint: #b5b5b5;
+  --sidebar-bg: #f7f7f7;
+  --border: #e4e4e4;
+  --hover: #ededed;
+  --active: #e2e2e2;
+  --accent: #2980b9;
+  --code-bg: #f4f4f4;
+  --quote-border: #d0d0d0;
+  --table-border: #e0e0e0;
+  --table-head: #f6f6f6;
+  --selection: rgba(41, 128, 185, 0.16);
+  --scrollbar: #cfcfcf;
+  --flash: rgba(41, 128, 185, 0.1);
+}
+
+html[data-theme="custom"] #editor h1,
+html[data-theme="custom"] #editor h2,
+html[data-theme="custom"] #editor h3,
+html[data-theme="custom"] #editor h4,
+html[data-theme="custom"] #editor h5,
+html[data-theme="custom"] #editor h6 {
+  color: #2980b9;
+  font-family: "Georgia", "Songti SC", serif;
+}
+
+html[data-theme="custom"] #editor h1 {
+  border-bottom: 1px solid #e4e4e4;
+  padding-bottom: 0.3em;
+}
+
+html[data-theme="custom"] #editor blockquote {
+  border-left-color: #d0d0d0;
+  color: #777777;
+}

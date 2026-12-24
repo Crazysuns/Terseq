@@ -1,0 +1,19 @@
+{
+  "name": "Terseq",
+  "short_name": "Terseq",
+  "description": "极简 Markdown 编辑器，支持桌面与平板",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

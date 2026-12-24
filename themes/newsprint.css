@@ -1,0 +1,36 @@
+/* Typora Newsprint 风格（个人学习用主题） */
+html[data-theme="custom"] {
+  color-scheme: light;
+  --font-text: "Georgia", "Songti SC", "SimSun", serif;
+  --bg: #f3f2ee;
+  --text: #33322e;
+  --text-muted: #6f6c64;
+  --text-faint: #a9a59b;
+  --sidebar-bg: #eae8e1;
+  --border: #d9d6cc;
+  --hover: #e2dfd6;
+  --active: #d8d4c8;
+  --accent: #ad7a3b;
+  --code-bg: #e9e7e0;
+  --quote-border: #c9c4b6;
+  --table-border: #d3d0c5;
+  --table-head: #e8e5dc;
+  --selection: rgba(173, 122, 59, 0.18);
+  --scrollbar: #c4c0b5;
+  --flash: rgba(173, 122, 59, 0.1);
+}
+
+html[data-theme="custom"] #editor h1,
+html[data-theme="custom"] #editor h2,
+html[data-theme="custom"] #editor h3,
+html[data-theme="custom"] #editor h4,
+html[data-theme="custom"] #editor h5,
+html[data-theme="custom"] #editor h6 {
+  color: #2c2a25;
+  font-family: "Georgia", "Songti SC", "SimSun", serif;
+}
+
+html[data-theme="custom"] #editor blockquote {
+  border-left-color: #c9c4b6;
+  color: #6f6c64;
+}
